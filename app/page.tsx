@@ -19,14 +19,6 @@ export default function Home() {
               className="object-cover"
               style={{ filter: "grayscale(1) brightness(0.6) contrast(1.1)" }}
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/10 px-6 text-center">
-              <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-                Animation Next
-              </h1>
-              <p className="max-w-md text-base text-zinc-300 sm:text-lg">
-                Move your cursor over the rock to bring it to life.
-              </p>
-            </div>
           </div>
         }
         reveal={
@@ -41,7 +33,7 @@ export default function Home() {
           />
         }
         shape="circle"
-        radius={130}
+        radius={170}
         feather={0.28}
         revealOpacity={100}
         followSpeed={0.22}
