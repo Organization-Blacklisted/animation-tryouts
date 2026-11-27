@@ -39,6 +39,11 @@ export interface SpotlightRevealProps {
   radius?: number;
   /** 20-800. Radius Y, "ellipse" only. */
   radiusY?: number;
+  /**
+   * Optional. Radius as a fraction of the container's width (e.g. 0.19).
+   * When set it replaces `radius`/`radiusY` so the spotlight scales with the box.
+   */
+  radiusRatio?: number;
   /** 0-1. 0 = hard edge, 1 = fades from the centre. */
   feather?: number;
   /** 0-100. */
@@ -128,6 +133,7 @@ export default function SpotlightReveal({
   shape = DEFAULTS.shape,
   radius = DEFAULTS.radius,
   radiusY = DEFAULTS.radiusY,
+  radiusRatio,
   feather = DEFAULTS.feather,
   revealOpacity = DEFAULTS.revealOpacity,
   invert = DEFAULTS.invert,
@@ -150,6 +156,7 @@ export default function SpotlightReveal({
     shape,
     radius,
     radiusY,
+    radiusRatio,
     feather,
     revealOpacity,
     invert,
@@ -166,6 +173,7 @@ export default function SpotlightReveal({
       shape,
       radius,
       radiusY,
+      radiusRatio,
       feather,
       revealOpacity,
       invert,
@@ -201,6 +209,15 @@ export default function SpotlightReveal({
     return { x: (width * rp.x) / 100, y: (height * rp.y) / 100 };
   }
 
+  function effectiveRadii(containerWidth: number) {
+    const { radius, radiusY, radiusRatio } = propsRef.current;
+    if (radiusRatio && containerWidth > 0) {
+      const r = containerWidth * radiusRatio;
+      return { radius: r, radiusY: r };
+    }
+    return { radius, radiusY };
+  }
+
   function touchDisabled() {
     return isTouchRef.current && propsRef.current.touchBehavior === "disabled";
   }
@@ -229,8 +246,8 @@ export default function SpotlightReveal({
     const revealEl = revealRef.current;
     if (!el || !revealEl) return;
 
-    const { followSpeed, shape, radius, radiusY, feather, invert, revealOpacity, edgeRing } =
-      propsRef.current;
+    const { followSpeed, shape, feather, invert, revealOpacity, edgeRing } = propsRef.current;
+    const { radius, radiusY } = effectiveRadii(el.clientWidth);
 
     const pos = posRef.current;
     const target = targetRef.current;
@@ -409,7 +426,8 @@ export default function SpotlightReveal({
 
     const revealEl = revealRef.current;
     if (revealEl) {
-      const { shape, radius, radiusY, feather, invert, revealOpacity } = propsRef.current;
+      const { shape, feather, invert, revealOpacity } = propsRef.current;
+      const { radius, radiusY } = effectiveRadii(rect.width);
       const targetRy = shape === "circle" ? radius : radiusY;
       const rx = invert ? radius : radius * scaleRef.current;
       const ry = invert ? targetRy : targetRy * scaleRef.current;
