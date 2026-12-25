@@ -26,6 +26,16 @@ function part(buffer: ArrayBuffer, m: typeof meta.body) {
   return g;
 }
 
+/** Some phones refuse the high-quality graphics mode, so ask again for a plain one before giving up. */
+export function createRenderer(canvas: HTMLCanvasElement) {
+  try {
+    return new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  } catch (error) {
+    console.warn("Retrying 3D with simpler settings:", error);
+    return new THREE.WebGLRenderer({ canvas, antialias: false });
+  }
+}
+
 /** A sphere that shares its vertices: the same look for about a sixth of the vertex work. */
 export function ball(detail: number) {
   const g = new THREE.IcosahedronGeometry(1, detail);

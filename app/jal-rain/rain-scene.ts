@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createSound } from "../jal/water-engine";
-import { NOISE, bakeStudio, ball, card, createLoop, loadFont, warmUp } from "../jal-shared/kit";
+import { NOISE, bakeStudio, ball, card, createLoop, loadFont, warmUp, createRenderer } from "../jal-shared/kit";
 
 const HEAD_Y = 4.15;
 const PLATE = 2.7;
@@ -123,7 +123,7 @@ export interface RainScene {
 }
 
 export async function createRainScene(canvas: HTMLCanvasElement, fontFamily: string, reducedMotion: boolean): Promise<RainScene> {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const renderer = createRenderer(canvas);
   await loadFont(fontFamily, "Hold the rain");
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;

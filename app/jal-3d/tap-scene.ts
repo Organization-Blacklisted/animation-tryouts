@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createSound } from "../jal/water-engine";
-import { FINISHES, ball, loadGalio, meta, warmUp } from "../jal-shared/kit";
+import { FINISHES, ball, loadGalio, meta, warmUp, createRenderer } from "../jal-shared/kit";
 import { BACK_FRAG, DROP_VERT, FLOOR_FRAG, FULL_VERT, GLASS_FRAG, SIM_FRAG, STREAM_VERT, WATER_FRAG, WATER_VERT, WORLD_VERT } from "./shaders";
 
 const HEADLINE = ["Precision", "in every", "drop"];
@@ -48,7 +48,7 @@ function studio() {
 }
 
 export async function createTapScene(canvas: HTMLCanvasElement, fontFamily: string, reducedMotion: boolean): Promise<TapScene> {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const renderer = createRenderer(canvas);
   const [galio] = await Promise.all([
     loadGalio(),
     document.fonts.load(`600 100px ${fontFamily}`, HEADLINE.join(" ")),

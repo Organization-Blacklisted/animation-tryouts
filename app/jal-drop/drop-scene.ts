@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.js";
-import { FINISHES, NOISE, bakeStudio, card, createLoop, loadFont, loadGalio, meta, smooth, warmUp } from "../jal-shared/kit";
+import { FINISHES, NOISE, bakeStudio, card, createLoop, loadFont, loadGalio, meta, smooth, warmUp, createRenderer } from "../jal-shared/kit";
 
 const COUNT = 46000;
 const AXIS_X = -0.85; // column position that centres the tap
@@ -131,7 +131,7 @@ export interface DropScene {
 }
 
 export async function createDropScene(canvas: HTMLCanvasElement, fontFamily: string, reducedMotion: boolean): Promise<DropScene> {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const renderer = createRenderer(canvas);
   const [galio] = await Promise.all([loadGalio(), loadFont(fontFamily, "One drop")]);
   renderer.toneMapping = THREE.NeutralToneMapping;
   const trash: { dispose(): void }[] = [renderer];
