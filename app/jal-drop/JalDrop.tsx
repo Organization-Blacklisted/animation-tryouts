@@ -76,12 +76,12 @@ export default function JalDrop() {
             data-on="false"
             className={`absolute transition-[opacity,translate] duration-700 data-[on=false]:translate-y-6 data-[on=false]:opacity-0 ${
               i === 2
-                ? "inset-x-5 top-24 mx-auto max-w-[640px] text-center lg:top-[104px]"
-                : "right-5 left-5 max-lg:top-24 lg:top-1/2 lg:right-9 lg:left-auto lg:w-[400px] lg:-translate-y-1/2 lg:data-[on=false]:-translate-y-[42%]"
+                ? "inset-x-5 top-24 max-lg:[@media(max-height:720px)]:top-[84px] mx-auto max-w-[640px] text-center lg:top-[104px]"
+                : "right-5 left-5 max-lg:top-24 max-lg:[@media(max-height:720px)]:top-[84px] lg:top-1/2 lg:right-9 lg:left-auto lg:w-[400px] lg:-translate-y-1/2 lg:data-[on=false]:-translate-y-[42%]"
             }`}
           >
-            <h2 className="text-[clamp(34px,4.3vw,62px)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance">{c.title}</h2>
-            <p className={`mt-4 text-balance text-[17px] leading-snug lg:text-lg ${i === 2 ? "mx-auto max-w-[430px]" : "max-w-[340px]"}`}>{c.body}</p>
+            <h2 className="max-lg:[@media(max-height:720px)]:text-[29px] text-[clamp(34px,4.3vw,62px)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance">{c.title}</h2>
+            <p className={`mt-4 max-lg:[@media(max-height:720px)]:mt-2 max-lg:[@media(max-height:720px)]:text-[15px] text-balance text-[17px] leading-snug lg:text-lg ${i === 2 ? "mx-auto max-w-[430px]" : "max-w-[340px]"}`}>{c.body}</p>
           </div>
         ))}
       </section>

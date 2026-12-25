@@ -1,3 +1,4 @@
+import { loadFont } from "../jal-shared/font";
 import { COPY_FRAG, DROP_FRAG, DROP_VERT, QUAD_VERT, SCENE_FRAG } from "./shaders";
 
 /** Points on the 500px product photo, as fractions of its size. */
@@ -122,7 +123,7 @@ export async function createWaterEngine(opts: EngineOptions): Promise<WaterEngin
 
   const [images] = await Promise.all([
     Promise.all(opts.finishes.map(loadImage)),
-    document.fonts.load(`600 100px ${opts.fontFamily}`, HEADLINE.join(" ")),
+    loadFont(opts.fontFamily, HEADLINE.join(" ")),
   ]);
 
   const scene = buildProgram(gl, QUAD_VERT, SCENE_FRAG);

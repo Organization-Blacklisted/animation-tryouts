@@ -74,7 +74,7 @@ export async function loadGalio() {
   return { body: part(buffer, meta.body), lever: part(buffer, meta.lever) };
 }
 
-export const loadFont = (family: string, text: string) => document.fonts.load(`600 100px ${family}`, text);
+export { loadFont } from "./font";
 
 /** Glowing card for a studio environment. Values above 1 are light sources. */
 export function card(scene: THREE.Scene, w: number, h: number, at: [number, number, number], power: number, tint = "#ffffff") {

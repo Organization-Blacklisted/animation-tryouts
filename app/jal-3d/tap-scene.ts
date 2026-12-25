@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createSound } from "../jal/water-engine";
-import { FINISHES, ball, loadGalio, meta, warmUp, createRenderer } from "../jal-shared/kit";
+import { FINISHES, ball, loadGalio, meta, loadFont, warmUp, createRenderer } from "../jal-shared/kit";
 import { BACK_FRAG, DROP_VERT, FLOOR_FRAG, FULL_VERT, GLASS_FRAG, SIM_FRAG, STREAM_VERT, WATER_FRAG, WATER_VERT, WORLD_VERT } from "./shaders";
 
 const HEADLINE = ["Precision", "in every", "drop"];
@@ -51,7 +51,7 @@ export async function createTapScene(canvas: HTMLCanvasElement, fontFamily: stri
   const renderer = createRenderer(canvas);
   const [galio] = await Promise.all([
     loadGalio(),
-    document.fonts.load(`600 100px ${fontFamily}`, HEADLINE.join(" ")),
+    loadFont(fontFamily, HEADLINE.join(" ")),
   ]);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -190,9 +190,16 @@ export async function createTapScene(canvas: HTMLCanvasElement, fontFamily: stri
       look.set(0, 2.75, 0);
       const right = Math.tan(THREE.MathUtils.degToRad(15)) * 17.5 * camera.aspect;
       tap.position.x = Math.min(0, right * 0.86 - 1.95);
-      const em = (right * 1.78) / 4.4;
-      title.position.set(-right * 1.03, 4.3, -2);
-      title.scale.setScalar(Math.min(em, 1.1));
+      const em = Math.min((right * 1.78) / 4.4, 1.1);
+      // On short phones, lower the headline until it clears the header.
+      camera.position.copy(eye);
+      camera.lookAt(look);
+      camera.updateMatrixWorld();
+      camera.updateProjectionMatrix();
+      const top = new THREE.Vector3(0, 1 - (2 * 92) / H, 0.5).unproject(camera).sub(eye);
+      const highest = eye.y + (top.y * (-2 - eye.z)) / top.z;
+      title.position.set(-right * 1.03, Math.min(4.3, highest - em * 2.77), -2);
+      title.scale.setScalar(em);
     }
     const x = tap.position.x;
     nozzle.set(x + meta.nozzle[0], meta.nozzle[1], 0);
