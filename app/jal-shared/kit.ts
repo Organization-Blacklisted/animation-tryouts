@@ -36,13 +36,24 @@ export function ball(detail: number) {
   return merged;
 }
 
-/** Compiles shaders in the background, for the screen and for off-screen targets, so the page never freezes. */
+/**
+ * Compiles shaders in the background, for the screen and for off-screen targets, so the page never freezes.
+ * Some phone drivers never report that they are done, so the wait is capped: drawing then finishes the job.
+ */
 export async function warmUp(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, target: THREE.WebGLRenderTarget) {
   const jobs = [target, null].map((t) => {
     renderer.setRenderTarget(t);
     return renderer.compileAsync(scene, camera);
   });
-  await Promise.all(jobs);
+  let timer = 0;
+  const limit = new Promise<void>((resolve) => {
+    timer = window.setTimeout(() => {
+      console.warn("Shader warm-up timed out; starting anyway");
+      resolve();
+    }, 2500);
+  });
+  await Promise.race([Promise.all(jobs), limit]);
+  window.clearTimeout(timer);
 }
 
 /** The baked Galio. Positions are stored at 4000 per world unit. */
